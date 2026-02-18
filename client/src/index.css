@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Nunito:wght@400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-muted font-nunito antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins text-primary-dark;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-border rounded-fintech shadow-sm;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #414BEA, #7752FE);
+}
+
+.gradient-text {
+  @apply text-transparent bg-clip-text gradient-bg;
+}
+
+.btn-primary {
+  @apply gradient-bg text-white px-6 py-3 rounded-full font-bold hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary-indigo/20;
+}

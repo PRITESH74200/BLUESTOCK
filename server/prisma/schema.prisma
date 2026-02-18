@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  password      String?
+  name          String?
+  googleId      String?        @unique
+  avatar        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  activities    DailyActivity[]
+  portfolio     Portfolio?
+  watchlists    Watchlist[]
+}
+
+model DailyActivity {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  date        String   // YYYY-MM-DD
+  solved      Boolean  @default(false)
+  score       Int      @default(0)
+  timeTaken   Int      @default(0) // seconds
+  difficulty  String   @default("medium")
+  streak      Int      @default(0)
+  syncedAt    DateTime @default(now())
+
+  @@unique([userId, date])
+}
+
+model Portfolio {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  holdings  Json     // Array of holdings
+  balance   Float    @default(100000.0)
+  pnl       Float    @default(0.0)
+}
+
+model Watchlist {
+  id      String   @id @default(cuid())
+  userId  String
+  user    User     @relation(fields: [userId], references: [id])
+  name    String
+  symbols String[]
+}
